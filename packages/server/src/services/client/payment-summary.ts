@@ -4,7 +4,6 @@ import {
   type ClientPaymentSummary,
   type Invoice,
 } from "@emp-billing/shared";
-import dayjs from "dayjs";
 
 const OUTSTANDING_STATUSES = new Set<InvoiceStatus>([
   InvoiceStatus.SENT,
@@ -29,7 +28,9 @@ function dateValue(value: Date): number {
 }
 
 function isBeforeCalendarDay(value: Date, nowMs: number): boolean {
-  return dayjs(value).format("YYYY-MM-DD") < dayjs(nowMs).format("YYYY-MM-DD");
+  // Compare UTC calendar days: due dates are stored as UTC midnight, and local
+  // time made the result depend on the server's timezone.
+  return new Date(value).toISOString().slice(0, 10) < new Date(nowMs).toISOString().slice(0, 10);
 }
 
 export function summarizeClientInvoices(

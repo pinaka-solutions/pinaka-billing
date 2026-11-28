@@ -32,6 +32,11 @@ vi.mock("../services/auth/api-key.service", () => ({
   validateApiKey: vi.fn().mockRejectedValue(new Error("Invalid key")),
 }));
 
+const mockEnsureEmpCloudBillingOrg = vi.fn();
+vi.mock("../services/auth/empcloud-bootstrap.service", () => ({
+  ensureEmpCloudBillingOrg: () => mockEnsureEmpCloudBillingOrg(),
+}));
+
 vi.mock("@emp-billing/shared", () => ({
   UserRole: { OWNER: "owner", ADMIN: "admin", ACCOUNTANT: "accountant", SALES: "sales", VIEWER: "viewer" },
 }));
@@ -78,7 +83,7 @@ describe("Billing Auth Middleware", () => {
     });
 
     it("authenticates with EmpCloud API key", async () => {
-      mockFindOne.mockResolvedValue({ id: "org-1" });
+      mockEnsureEmpCloudBillingOrg.mockResolvedValue({ orgId: "org-1", userId: "user-sys" });
       const req = mockReq({ headers: { authorization: "Bearer empcloud-api-key-123" } });
       const next = vi.fn();
 
@@ -86,21 +91,22 @@ describe("Billing Auth Middleware", () => {
       // API key path is async — wait for promise resolution
       await new Promise((r) => setTimeout(r, 50));
 
-      expect(next).toHaveBeenCalled();
-      expect(req.user).toMatchObject({ id: "empcloud-system", role: "admin" });
+      expect(next).toHaveBeenCalledWith();
+      expect(req.user).toMatchObject({ id: "user-sys", orgId: "org-1", role: "admin" });
     });
 
-    it("EmpCloud API key still works even if DB lookup fails", async () => {
-      mockFindOne.mockRejectedValue(new Error("DB down"));
+    // Since upstream #26 the system org/user is resolved (and auto-created) in the DB;
+    // when that fails the request must error instead of running with an empty org.
+    it("EmpCloud API key fails closed if the system org can't be resolved", async () => {
+      mockEnsureEmpCloudBillingOrg.mockRejectedValue(new Error("DB down"));
       const req = mockReq({ headers: { authorization: "Bearer empcloud-api-key-123" } });
       const next = vi.fn();
 
       authenticate(req, mockRes(), next);
       await new Promise((r) => setTimeout(r, 50));
 
-      expect(next).toHaveBeenCalled();
-      expect(req.user.id).toBe("empcloud-system");
-      expect(req.user.orgId).toBe("");
+      expect(next).toHaveBeenCalledWith(expect.objectContaining({ message: "DB down" }));
+      expect(req.user).toBeUndefined();
     });
 
     it("authenticates with valid JWT", () => {
