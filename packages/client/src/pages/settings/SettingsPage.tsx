@@ -1804,7 +1804,7 @@ function DomainsTab() {
           <h3 className="text-sm font-semibold text-gray-900 mb-1">Custom Domains</h3>
           <p className="text-xs text-gray-500">
             Point your own subdomain to your billing portal. Add a CNAME record pointing your subdomain to{" "}
-            <code className="bg-gray-100 px-1.5 py-0.5 rounded text-xs font-mono">billing.empcloud.com</code>
+            <code className="bg-gray-100 px-1.5 py-0.5 rounded text-xs font-mono">billing.pinakasolutions.io</code>
           </p>
         </div>
         <Button size="sm" onClick={() => setShowAddModal(true)}>
@@ -1871,7 +1871,7 @@ function DomainsTab() {
             <p className="font-medium">How to set up a custom domain:</p>
             <ol className="list-decimal list-inside space-y-0.5">
               <li>Go to your DNS provider (Cloudflare, GoDaddy, Namecheap, etc.)</li>
-              <li>Add a <strong>CNAME</strong> record for your subdomain pointing to <code className="bg-blue-100 px-1 rounded">billing.empcloud.com</code></li>
+              <li>Add a <strong>CNAME</strong> record for your subdomain pointing to <code className="bg-blue-100 px-1 rounded">billing.pinakasolutions.io</code></li>
               <li>Come back here and click "Verify" to confirm DNS propagation</li>
               <li>SSL will be provisioned automatically once DNS is verified</li>
             </ol>

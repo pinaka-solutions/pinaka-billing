@@ -13,6 +13,7 @@ import { useLogout } from "@/api/hooks/auth.hooks";
 import { GlobalSearch } from "@/components/common/GlobalSearch";
 import { NotificationCenter } from "@/components/common/NotificationCenter";
 import { BackToCloud } from "@/components/common/BackToCloud";
+import { SourceNotice } from "@/components/SourceNotice";
 
 const NAV = [
   { label: "Dashboard",  href: "/dashboard",  icon: LayoutDashboard },
@@ -63,9 +64,9 @@ export function DashboardLayout() {
             <>
               <div className="flex items-center gap-2.5 min-w-0">
                 <div className="flex-shrink-0 w-8 h-8 bg-brand-600 rounded-lg flex items-center justify-center">
-                  <span className="text-white font-bold text-sm">EB</span>
+                  <span className="text-white font-bold text-sm">PB</span>
                 </div>
-                <span className="font-semibold text-sm truncate">EMP Billing</span>
+                <span className="font-semibold text-sm truncate">Pinaka Billing</span>
               </div>
               <button
                 onClick={toggleSidebar}
@@ -80,7 +81,7 @@ export function DashboardLayout() {
               className="w-10 h-10 bg-brand-600 rounded-lg flex items-center justify-center hover:bg-brand-700 transition-colors"
               title="Expand sidebar"
             >
-              <span className="text-white font-bold text-sm">EB</span>
+              <span className="text-white font-bold text-sm">PB</span>
             </button>
           )}
         </div>
@@ -121,6 +122,7 @@ export function DashboardLayout() {
             <LogOut className="h-4 w-4 flex-shrink-0" />
             {sidebarOpen && <span>Logout</span>}
           </button>
+          {sidebarOpen && <SourceNotice className="mt-2 px-2" />}
         </div>
       </aside>
 

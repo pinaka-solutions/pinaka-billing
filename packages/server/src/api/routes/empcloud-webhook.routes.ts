@@ -133,7 +133,7 @@ async function findOrCreateClient(
   // Fall back to the synthetic address only when the caller didn't send
   // a real one. New EmpCloud builds always do.
   const email = adminEmail || `org-${empcloudOrgId}@empcloud.internal`;
-  const name = orgName || `EmpCloud Org #${empcloudOrgId}`;
+  const name = orgName || `Pinaka HR Org #${empcloudOrgId}`;
 
   try {
     await db.create("clients", {
@@ -174,14 +174,14 @@ async function findOrCreateClient(
             .where({ id: winner.id })
             .update({ email: adminEmail, updated_at: new Date() });
         }
-        logger.info(`findOrCreateClient: lost create race for EmpCloud org ${empcloudOrgId}, using existing client ${winner.id}`);
+        logger.info(`findOrCreateClient: lost create race for Pinaka HR org ${empcloudOrgId}, using existing client ${winner.id}`);
         return winner.id as string;
       }
     }
     throw err;
   }
 
-  logger.info(`Auto-provisioned billing client ${clientId} for EmpCloud org ${empcloudOrgId} (email=${email})`);
+  logger.info(`Auto-provisioned billing client ${clientId} for Pinaka HR org ${empcloudOrgId} (email=${email})`);
   return clientId;
 }
 
@@ -234,7 +234,7 @@ router.post("/", asyncHandler(async (req, res) => {
     throw BadRequestError("Missing module_slug");
   }
 
-  logger.info(`EmpCloud webhook received: ${eventType} for org ${body.organization_id} module ${body.module_slug}`);
+  logger.info(`Pinaka HR webhook received: ${eventType} for org ${body.organization_id} module ${body.module_slug}`);
 
   const db = await getDB();
 
@@ -364,7 +364,7 @@ router.post("/", asyncHandler(async (req, res) => {
               amountPaid: 0,
               amountDue: lineTotalIdem,
               currency: body.currency || "INR",
-              notes: `Prepaid period invoice (reissued) for ${body.module_name || body.module_slug} (EmpCloud org ${body.organization_id})`,
+              notes: `Prepaid period invoice (reissued) for ${body.module_name || body.module_slug} (Pinaka HR org ${body.organization_id})`,
               createdBy: existingFull.clientId,
               createdAt: now,
               updatedAt: now,
@@ -387,7 +387,7 @@ router.post("/", asyncHandler(async (req, res) => {
           }
         } else {
           logger.info(
-            `Subscription already exists for EmpCloud sub ${body.subscription_id} with valid invoice; skipping`,
+            `Subscription already exists for Pinaka HR sub ${body.subscription_id} with valid invoice; skipping`,
           );
         }
 
@@ -490,7 +490,7 @@ router.post("/", asyncHandler(async (req, res) => {
             .whereRaw("JSON_EXTRACT(metadata, '$.empcloud_subscription_id') = ?", [body.subscription_id])
             .first();
           if (winnerRow) {
-            logger.info(`Lost subscription-create race for EmpCloud sub ${body.subscription_id}, using ${winnerRow.id}`);
+            logger.info(`Lost subscription-create race for Pinaka HR sub ${body.subscription_id}, using ${winnerRow.id}`);
             res.json({
               success: true,
               acknowledged: true,
@@ -535,7 +535,7 @@ router.post("/", asyncHandler(async (req, res) => {
           amountPaid: 0,
           amountDue: lineTotal,
           currency: body.currency || "INR",
-          notes: `Prepaid first-period invoice for ${body.module_name || body.module_slug} (EmpCloud org ${body.organization_id})`,
+          notes: `Prepaid first-period invoice for ${body.module_name || body.module_slug} (Pinaka HR org ${body.organization_id})`,
           createdBy,
           createdAt: now,
           updatedAt: now,
@@ -554,9 +554,9 @@ router.post("/", asyncHandler(async (req, res) => {
           sortOrder: 0,
         });
 
-        logger.info(`Created subscription ${subId} and invoice ${invoiceNumber} for EmpCloud org ${body.organization_id}`);
+        logger.info(`Created subscription ${subId} and invoice ${invoiceNumber} for Pinaka HR org ${body.organization_id}`);
       } else {
-        logger.info(`Created trial subscription ${subId} for EmpCloud org ${body.organization_id}, trialEnd=${trialEndDate?.toISOString()}`);
+        logger.info(`Created trial subscription ${subId} for Pinaka HR org ${body.organization_id}, trialEnd=${trialEndDate?.toISOString()}`);
       }
 
       if (invoiceId) {
@@ -617,7 +617,7 @@ router.post("/", asyncHandler(async (req, res) => {
       });
 
       if (!match) {
-        logger.warn(`No matching subscription found for EmpCloud sub ${body.subscription_id}`);
+        logger.warn(`No matching subscription found for Pinaka HR sub ${body.subscription_id}`);
         res.json({ success: true, acknowledged: true, warning: "Subscription not found" });
         return;
       }
@@ -860,7 +860,7 @@ router.post("/", asyncHandler(async (req, res) => {
         }
       }
 
-      logger.info(`Updated subscription ${match.id} for EmpCloud org ${body.organization_id}`, {
+      logger.info(`Updated subscription ${match.id} for Pinaka HR org ${body.organization_id}`, {
         status: updatePayload.status,
         quantity: updatePayload.quantity,
         plan_price: newPlanPrice,
@@ -982,7 +982,7 @@ router.post("/", asyncHandler(async (req, res) => {
             subtotal: fullTotal,
             total: fullTotal,
             amount_due: fullTotal,
-            notes: `${moduleLabel} (EmpCloud org ${body.organization_id}) — ${newQty} seats x ${pricePerSeat} (updated from ${oldQty})`,
+            notes: `${moduleLabel} (Pinaka HR org ${body.organization_id}) — ${newQty} seats x ${pricePerSeat} (updated from ${oldQty})`,
             updated_at: now,
           });
           await knex("invoice_items")
@@ -1013,7 +1013,7 @@ router.post("/", asyncHandler(async (req, res) => {
               amountPaid: 0,
               amountDue: deltaTotal,
               currency: body.currency || "INR",
-              notes: `Seat upgrade for ${moduleLabel} (EmpCloud org ${body.organization_id}) — ${deltaQty} additional seats`,
+              notes: `Seat upgrade for ${moduleLabel} (Pinaka HR org ${body.organization_id}) — ${deltaQty} additional seats`,
               createdBy,
               createdAt: now,
               updatedAt: now,
@@ -1079,7 +1079,7 @@ router.post("/", asyncHandler(async (req, res) => {
       });
 
       if (!match2) {
-        logger.warn(`No matching subscription found for EmpCloud sub ${body.subscription_id}`);
+        logger.warn(`No matching subscription found for Pinaka HR sub ${body.subscription_id}`);
         res.json({ success: true, acknowledged: true, warning: "Subscription not found" });
         return;
       }
@@ -1107,11 +1107,11 @@ router.post("/", asyncHandler(async (req, res) => {
       await db.update("subscriptions", match2.id, {
         status: "cancelled",
         cancelledAt: now,
-        cancelReason: "Cancelled via EmpCloud",
+        cancelReason: "Cancelled via Pinaka HR",
         updatedAt: now,
       }, orgId);
 
-      logger.info(`Cancelled subscription ${match2.id} for EmpCloud org ${body.organization_id}`);
+      logger.info(`Cancelled subscription ${match2.id} for Pinaka HR org ${body.organization_id}`);
 
       // ──────────────────────────────────────────────────────────────────
       // CANCEL PRORATION
@@ -1254,7 +1254,7 @@ router.post("/", asyncHandler(async (req, res) => {
     }
 
     default:
-      logger.warn(`Unknown EmpCloud webhook event: ${eventType}`);
+      logger.warn(`Unknown Pinaka HR webhook event: ${eventType}`);
       res.json({ success: true, acknowledged: true, warning: `Unknown event type: ${eventType}` });
   }
 }));

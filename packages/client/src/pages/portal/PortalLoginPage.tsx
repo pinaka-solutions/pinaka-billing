@@ -10,7 +10,7 @@ export function PortalLoginPage() {
   const [email, setEmail] = useState("");
   const [token, setToken] = useState("");
 
-  const orgName = branding?.orgName ?? "EMP Billing";
+  const orgName = branding?.orgName ?? "Pinaka Billing";
   const logo = branding?.logo;
   const primaryColor = branding?.primaryColor;
 

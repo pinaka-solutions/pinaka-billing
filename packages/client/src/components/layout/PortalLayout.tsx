@@ -2,7 +2,8 @@ import { Outlet, NavLink, Navigate, useLocation } from "react-router-dom";
 import { clsx } from "clsx";
 import { LayoutDashboard, FileText, Receipt, CreditCard, LogOut, FileMinus, Calendar, AlertTriangle, Repeat, Wallet } from "lucide-react";
 import { usePortalStore } from "@/store/portal.store";
-import { usePortalBranding } from "@/api/hooks/portal-branding.hooks";
+import { usePortalBranding } from "@/api/hooks/portal-branding.hooks";
+import { SourceNotice } from "@/components/SourceNotice";
 
 const PORTAL_NAV = [
   { label: "Dashboard",    href: "/portal",               icon: LayoutDashboard },
@@ -29,7 +30,7 @@ export function PortalLayout() {
   const location = useLocation();
 
   // Merge branding: authenticated store values take priority, fall back to public branding API
-  const orgName = store.orgName || branding?.orgName || "EMP Billing";
+  const orgName = store.orgName || branding?.orgName || "Pinaka Billing";
   const logoUrl = store.logoUrl || branding?.logo || null;
   const brandPrimary = store.brandPrimary || branding?.primaryColor || null;
   const { isPortalAuthenticated, clientName, clearPortalAuth } = store;
@@ -131,6 +132,7 @@ export function PortalLayout() {
       <main className="max-w-5xl mx-auto px-4 sm:px-6 py-6">
         <Outlet />
       </main>
+      <footer className="py-6"><SourceNotice className="text-center" /></footer>
     </div>
   );
 }

@@ -46,8 +46,8 @@ export function authenticate(req: Request, _res: Response, next: NextFunction): 
           email: "system@empcloud.com",
           role: UserRole.ADMIN as AuthUser["role"],
           orgId: identity.orgId,
-          orgName: "EmpCloud",
-          firstName: "EmpCloud",
+          orgName: "Pinaka HR",
+          firstName: "Pinaka HR",
           lastName: "System",
         };
         next();

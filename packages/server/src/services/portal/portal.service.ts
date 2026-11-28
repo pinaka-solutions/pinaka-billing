@@ -73,7 +73,7 @@ export interface PortalBrandingResult {
 }
 
 const DEFAULT_BRANDING: PortalBrandingResult = {
-  orgName: "EMP Billing",
+  orgName: "Pinaka Billing",
   logo: null,
   primaryColor: null,
   email: null,

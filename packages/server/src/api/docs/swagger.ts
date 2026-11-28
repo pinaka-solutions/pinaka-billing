@@ -29,7 +29,7 @@ export function setupSwagger(app: Express): void {
     const swaggerUi = require("swagger-ui-express");
 
     const options = {
-      customSiteTitle: "EMP Billing API",
+      customSiteTitle: "Pinaka Billing API",
       customfavIcon: "",
       customCss: `
         .swagger-ui .topbar { display: none; }

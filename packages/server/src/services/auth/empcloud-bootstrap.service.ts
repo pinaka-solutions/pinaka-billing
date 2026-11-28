@@ -60,8 +60,8 @@ async function resolveOrCreateOrg(db: Awaited<ReturnType<typeof getDB>>): Promis
     const now = new Date();
     await trx.create("organizations", {
       id: newId,
-      name: "EmpCloud",
-      legalName: "EmpCloud Pvt. Ltd.",
+      name: "Pinaka Solutions",
+      legalName: "Pinaka Solutions",
       email: BOOTSTRAP_ORG_EMAIL,
       address: JSON.stringify({ country: "IN" }),
       defaultCurrency: "INR",
@@ -77,7 +77,7 @@ async function resolveOrCreateOrg(db: Awaited<ReturnType<typeof getDB>>): Promis
       createdAt: now,
       updatedAt: now,
     });
-    logger.info(`Bootstrapped EmpCloud billing organization: ${newId}`);
+    logger.info(`Bootstrapped Pinaka HR billing organization: ${newId}`);
     return newId;
   });
 }
@@ -106,7 +106,7 @@ async function resolveOrCreateOwner(
       orgId,
       email: BOOTSTRAP_USER_EMAIL,
       passwordHash: "$disabled$no-login-allowed",
-      firstName: "EmpCloud",
+      firstName: "Pinaka HR",
       lastName: "System",
       role: "owner",
       isActive: true,
@@ -114,7 +114,7 @@ async function resolveOrCreateOwner(
       createdAt: now,
       updatedAt: now,
     });
-    logger.info(`Bootstrapped EmpCloud system owner user: ${newId}`);
+    logger.info(`Bootstrapped Pinaka HR system owner user: ${newId}`);
     return newId;
   });
 }

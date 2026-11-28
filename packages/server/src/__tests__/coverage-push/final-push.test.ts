@@ -626,7 +626,7 @@ describe("portal.service — additional coverage", () => {
     const { getPortalBranding } = await import("../../services/portal/portal.service");
 
     const result = await getPortalBranding();
-    expect(result.orgName).toBe("EMP Billing");
+    expect(result.orgName).toBe("Pinaka Billing");
   });
 
   it("getPortalBranding returns org branding with JSON string colors", async () => {

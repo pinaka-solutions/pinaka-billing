@@ -13,7 +13,7 @@ import type { Invoice, Payment } from "@emp-billing/shared";
 export function PortalDashboard() {
   const { clientName, orgName: storeOrgName } = usePortalStore();
   const { data: branding } = usePortalBranding();
-  const orgName = storeOrgName || branding?.orgName || "EMP Billing";
+  const orgName = storeOrgName || branding?.orgName || "Pinaka Billing";
   const { data: res, isLoading } = usePortalDashboard();
 
   if (isLoading) {

@@ -5,10 +5,10 @@
 export const openApiSpec = {
   openapi: "3.0.3",
   info: {
-    title: "EMP Billing API",
+    title: "Pinaka Billing API",
     description:
-      "# EMP Billing API\n\n" +
-      "Open-source billing and invoicing platform — part of the **EmpCloud** ecosystem.\n\n" +
+      "# Pinaka Billing API\n\n" +
+      "Open-source billing and invoicing platform — part of the **Pinaka HR** ecosystem.\n\n" +
       "Handles the complete billing lifecycle: **quotes → invoices → payments → receipts → reports**.\n\n" +
       "## Getting Started\n\n" +
       "1. **Register** — `POST /api/v1/auth/register` with your name, email, password, and org name.\n" +
@@ -35,9 +35,9 @@ export const openApiSpec = {
       "`quote.accepted`, `client.created`, `subscription.created`, `subscription.cancelled`, and more.",
     version: "0.1.0",
     contact: {
-      name: "EmpCloud Team",
-      url: "https://empcloud.com",
-      email: "support@empcloud.com",
+      name: "Pinaka HR Team",
+      url: "https://pinakasolutions.io",
+      email: "support@pinakasolutions.io",
     },
     license: {
       name: "MIT",
@@ -50,7 +50,7 @@ export const openApiSpec = {
       description: "Local development server",
     },
     {
-      url: "https://api.empcloud.com",
+      url: "https://billing.pinakasolutions.io",
       description: "Production server",
     },
   ],

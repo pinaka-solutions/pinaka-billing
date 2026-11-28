@@ -36,7 +36,7 @@ function resolvePortalUrl(): string {
   const base =
     origins.find((o) => o.startsWith("https://")) ||
     origins[0] ||
-    `https://${optional("DEFAULT_DOMAIN", "billing.empcloud.com")}`;
+    `https://${optional("DEFAULT_DOMAIN", "billing.pinakasolutions.io")}`;
   return ensureScheme(base);
 }
 
@@ -93,7 +93,7 @@ export const config = {
     user: optional("SMTP_USER", ""),
     password: optional("SMTP_PASSWORD", ""),
     from: optional("SMTP_FROM", "billing@empcloud.io"),
-    fromName: optional("SMTP_FROM_NAME", "EMP Billing"),
+    fromName: optional("SMTP_FROM_NAME", "Pinaka Billing"),
   },
   sendgrid: {
     apiKey: optional("SENDGRID_API_KEY", ""),
@@ -159,7 +159,7 @@ export const config = {
   },
 
   // Custom domains
-  defaultDomain: optional("DEFAULT_DOMAIN", "billing.empcloud.com"),
+  defaultDomain: optional("DEFAULT_DOMAIN", "billing.pinakasolutions.io"),
 
   // EmpCloud integration
   empcloud: {
@@ -167,7 +167,7 @@ export const config = {
     // Base URL of the EmpCloud app. EmpCloud-provisioned invoices link here
     // (/billing) instead of the standalone billing portal — EmpCloud org
     // admins sign in to app.empcloud.com, not the billing portal.
-    appUrl: ensureScheme(optional("EMPCLOUD_APP_URL", "https://app.empcloud.com")),
+    appUrl: ensureScheme(optional("EMPCLOUD_APP_URL", "https://app.pinakasolutions.io")),
   },
 
   // Bcrypt

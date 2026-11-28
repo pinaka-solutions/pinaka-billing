@@ -13,7 +13,7 @@ import {
 } from "./resources";
 import type { EmpBillingOptions } from "./types";
 
-const DEFAULT_BASE_URL = "https://api.empcloud.com/billing/v1";
+const DEFAULT_BASE_URL = "https://billing.pinakasolutions.io/api/v1";
 const DEFAULT_TIMEOUT = 30_000;
 const DEFAULT_MAX_RETRIES = 3;
 
@@ -58,7 +58,7 @@ export class EmpBilling {
   constructor(options: EmpBillingOptions) {
     if (!options.apiKey) {
       throw new Error(
-        "EmpBilling: apiKey is required. Get one at https://app.empcloud.com/settings/api-keys",
+        "EmpBilling: apiKey is required. Get one at https://app.pinakasolutions.io/settings/api-keys",
       );
     }
 

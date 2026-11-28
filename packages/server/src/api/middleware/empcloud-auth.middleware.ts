@@ -14,7 +14,7 @@ export function authenticateEmpCloud(
   const expectedKey = config.empcloud.apiKey;
 
   if (!expectedKey) {
-    throw UnauthorizedError("EmpCloud webhook integration not configured");
+    throw UnauthorizedError("Pinaka HR webhook integration not configured");
   }
 
   // Check X-EmpCloud-API-Key header first
@@ -32,5 +32,5 @@ export function authenticateEmpCloud(
     }
   }
 
-  throw UnauthorizedError("Invalid or missing EmpCloud API key");
+  throw UnauthorizedError("Invalid or missing Pinaka HR API key");
 }

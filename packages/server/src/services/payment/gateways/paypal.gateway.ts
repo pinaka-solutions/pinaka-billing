@@ -256,7 +256,7 @@ export class PayPalGateway implements IPaymentGateway {
       payment_source: {
         paypal: {
           experience_context: {
-            brand_name: "EMP Billing",
+            brand_name: "Pinaka Billing",
             return_url: input.metadata?.successUrl || "",
             cancel_url: input.metadata?.cancelUrl || "",
             user_action: "PAY_NOW",
