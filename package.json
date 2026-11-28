@@ -18,7 +18,7 @@
     "dev": "concurrently \"npm run dev:server\" \"npm run dev:client\"",
     "dev:server": "npm run dev --workspace=packages/server",
     "dev:client": "npm run dev --workspace=packages/client",
-    "build": "npm run build --workspaces",
+    "build": "pnpm -r run build",
     "test": "npm run test --workspaces",
     "lint": "npm run lint --workspaces",
     "db:migrate": "npm run db:migrate --workspace=packages/server",
