@@ -26,3 +26,5 @@ tests
 **/__tests__
 .husky
 .eslintcache
+
+**/*.tsbuildinfo

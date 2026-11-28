@@ -135,7 +135,7 @@ app.use(errorMiddleware);
 // ── Serve client SPA in production ──────────────────────────────────────────
 import path from "path";
 if (config.env === "production") {
-  const clientDist = path.resolve(__dirname, "../../../../client/dist");
+  const clientDist = path.resolve(__dirname, "../../client/dist"); // dist/ -> packages/client/dist
   app.use(express.static(clientDist));
   // SPA fallback — but skip /api/* and /health so they return proper 404s instead of index.html
   app.use((req, res, next) => {
